@@ -1,108 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <title>Administrador | Multimedia ICEA</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <link rel="stylesheet" href="css/admin-multimedia.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101827">
+  <title>Acceso temporalmente restringido | Proyecto Obreros para Su Mies</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 15%,rgba(240,74,0,.20),transparent 38%),radial-gradient(ellipse at 85% 85%,rgba(40,90,145,.22),transparent 40%),#101827;color:#f8fafc;font-family:Arial,Helvetica,sans-serif}
+    main{width:min(100%,680px);padding:clamp(28px,6vw,58px);text-align:center;border:1px solid rgba(255,255,255,.16);border-radius:26px;background:rgba(255,255,255,.07);box-shadow:0 24px 80px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+    .logo{width:104px;height:104px;object-fit:contain;border-radius:22px;background:#fff;padding:8px;margin:0 auto 24px}
+    .tag{display:inline-block;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#ffc078;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+    h1{font-size:clamp(29px,6vw,46px);line-height:1.12;margin:22px 0 14px}
+    p{font-size:clamp(15px,2.5vw,18px);line-height:1.75;color:#cbd5e1;margin:0 auto;max-width:510px}
+    .rule{width:66px;height:4px;border-radius:4px;background:linear-gradient(90deg,#f04a00,#f5c15c);margin:26px auto}
+    footer{margin-top:30px;color:#94a3b8;font-size:13px;letter-spacing:.3px}
+  </style>
 </head>
-
 <body>
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="topbar__inner">
-      <div class="brand">
-        <span class="brand__dot"></span>
-        <div>
-          <div class="brand__title">Panel Administrador</div>
-          <div class="brand__sub">Multimedia ICEA</div>
-        </div>
-      </div>
-
-      <button id="logoutBtn" class="btn btn--ghost">Salir</button>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- Upload Panel -->
-    <section class="panel">
-      <div class="panel__head">
-        <h2>Subir videos</h2>
-        <p>Agrega videos desde YouTube o sube un archivo local (tiempo real).</p>
-      </div>
-
-      <div class="upload">
-        <!-- YouTube -->
-        <div class="formrow">
-          <label class="label">Link de YouTube</label>
-          <div class="inline">
-            <input id="youtubeUrl" class="input" placeholder="https://www.youtube.com/watch?v=XXXX o https://youtu.be/XXXX" />
-            <button id="addYoutubeBtn" class="btn btn--primary">Agregar</button>
-          </div>
-          <div class="hint">Se guardará el video como embed.</div>
-        </div>
-
-        <div class="divider"><span>o</span></div>
-
-        <!-- Archivo local -->
-        <label class="dropzone" for="videoInput">
-          <input type="file" id="videoInput" accept="video/*" />
-          <div class="dropzone__icon">🎬</div>
-          <div class="dropzone__text">
-            <strong>Haz clic para seleccionar</strong> o arrastra un video aquí
-          </div>
-          <div class="dropzone__hint">MP4 / WEBM recomendado • Máx depende de Cloudinary</div>
-        </label>
-
-        <div class="upload__actions">
-          <button id="uploadVideoBtn" class="btn btn--primary">Subir video</button>
-          <div id="uploadStatus" class="status"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- List -->
-    <section class="panel panel--flat">
-      <div class="panel__head panel__head--row">
-        <div>
-          <h2>Videos actuales</h2>
-          <p>Administra el contenido publicado.</p>
-        </div>
-
-        <div class="chips">
-          <span class="chip" id="countChip">0 videos</span>
-          <span class="chip chip--live">● En vivo</span>
-        </div>
-      </div>
-
-      <div id="media-grid" class="grid">
-        <div class="empty">
-          <div class="empty__icon">📺</div>
-          <div class="empty__title">No hay videos todavía</div>
-          <div class="empty__text">Agrega uno de YouTube o sube un archivo.</div>
-        </div>
-      </div>
-    </section>
+  <main>
+    <img class="logo" src="img/ICEA.png" alt="Logo de ICEA" onerror="this.style.display='none'">
+    <div class="tag">Proyecto Obreros para Su Mies</div>
+    <h1>Acceso temporalmente restringido</h1>
+    <div class="rule"></div>
+    <p>Este sitio web se encuentra temporalmente fuera de servicio. El acceso a sus contenidos está restringido mientras se realizan los procesos correspondientes.</p>
+    <footer>ICEA · Proyecto Obreros para Su Mies</footer>
   </main>
-
-  <div class="toast" id="toast" aria-hidden="true"></div>
-
-  <script type="module" src="js/admin-multimedia.js"></script>
-
-  <script>
-    window.showToast = function (msg, type = "ok") {
-      const t = document.getElementById("toast");
-      if (!t) return;
-      t.className = "toast toast--" + type + " toast--show";
-      t.textContent = msg;
-      t.setAttribute("aria-hidden", "false");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.className = "toast";
-        t.setAttribute("aria-hidden", "true");
-      }, 2400);
-    }
-  </script>
 </body>
 </html>
